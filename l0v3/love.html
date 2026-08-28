@@ -1,0 +1,533 @@
+'''<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#300713">
+<title>♥</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background:
+            radial-gradient(circle at 50% 10%, rgba(120, 20, 48, 0.18), transparent 35%),
+            linear-gradient(180deg, #360713 0%, #26040e 48%, #190209 100%);
+        color: #fff;
+        font-family: Georgia, "Times New Roman", serif;
+    }
+
+    #hearts {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .heart {
+        position: absolute;
+        left: 0;
+        bottom: -40px;
+        color: rgba(255, 190, 205, 0.35);
+        line-height: 1;
+        user-select: none;
+        will-change: transform, opacity;
+        animation: floatHeart var(--duration) linear infinite;
+        animation-delay: var(--delay);
+    }
+
+    @keyframes floatHeart {
+        0% {
+            transform: translate3d(var(--x), 0, 0) rotate(0deg) scale(var(--scale));
+            opacity: 0;
+        }
+        10% {
+            opacity: var(--opacity);
+        }
+        50% {
+            transform: translate3d(calc(var(--x) + var(--drift)), -50vh, 0)
+                       rotate(var(--rotation)) scale(var(--scale));
+        }
+        90% {
+            opacity: var(--opacity);
+        }
+        100% {
+            transform: translate3d(calc(var(--x) - var(--drift2)), -115vh, 0)
+                       rotate(calc(var(--rotation) * -1)) scale(var(--scale));
+            opacity: 0;
+        }
+    }
+
+    .page {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .photo-stage {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 8vh 14px 12vh;
+    }
+
+    .photo-space {
+        position: relative;
+        width: 100%;
+        min-height: 54vh;
+        display: flex;
+        align-items: center;
+        margin: 0;
+        perspective: 1000px;
+    }
+
+    .photo-space.left {
+        justify-content: flex-start;
+        padding-left: clamp(0px, 3vw, 34px);
+    }
+
+    .photo-space.right {
+        justify-content: flex-end;
+        padding-right: clamp(0px, 3vw, 34px);
+    }
+
+    .photo-card {
+        position: relative;
+        width: min(78vw, 390px);
+        padding: 10px 10px 24px;
+        border-radius: 5px;
+        background: linear-gradient(145deg, #fff 0%, #f8f5f4 100%);
+        box-shadow:
+            0 18px 45px rgba(0, 0, 0, 0.38),
+            0 4px 12px rgba(0, 0, 0, 0.22);
+        opacity: 0;
+        will-change: transform, opacity;
+        transform-origin: center center;
+        transition:
+            opacity 900ms cubic-bezier(.2,.75,.25,1),
+            transform 1100ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .photo-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+    }
+
+    .photo-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 2px;
+        background: #eee;
+    }
+
+    .photo-card.left {
+        transform: translate3d(-100px, 20px, 0) rotate(var(--rotation)) scale(.9);
+    }
+
+    .photo-card.right {
+        transform: translate3d(100px, 20px, 0) rotate(var(--rotation)) scale(.9);
+    }
+
+    .photo-card.visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(var(--rotation)) scale(1);
+    }
+
+    .photo-card:hover {
+        z-index: 5;
+    }
+
+    .final-space {
+        position: relative;
+        min-height: 105vh;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: hidden;
+        padding: 0 20px 13vh;
+    }
+
+    .final-heart {
+        position: relative;
+        width: min(68vw, 330px);
+        aspect-ratio: 1 / 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: translate3d(0, 170px, 0) scale(.55);
+        transition:
+            opacity 1300ms ease,
+            transform 1500ms cubic-bezier(.16,1,.3,1);
+        filter: drop-shadow(0 18px 30px rgba(0,0,0,.35));
+        will-change: transform, opacity;
+    }
+
+    .final-heart::before,
+    .final-heart::after {
+        content: "";
+        position: absolute;
+        top: 17%;
+        width: 56%;
+        height: 82%;
+        border-radius: 55% 55% 12% 12%;
+        background: linear-gradient(145deg, #e8496b, #9f1536);
+        box-shadow:
+            inset -10px -12px 24px rgba(70,0,20,.18),
+            inset 10px 8px 22px rgba(255,190,205,.16);
+    }
+
+    .final-heart::before {
+        left: 18%;
+        transform: rotate(-45deg);
+        transform-origin: 100% 100%;
+    }
+
+    .final-heart::after {
+        right: 18%;
+        transform: rotate(45deg);
+        transform-origin: 0 100%;
+    }
+
+    .final-heart.visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        animation: heartPulse 2.8s ease-in-out 1.5s infinite;
+    }
+
+    .final-heart span {
+        position: relative;
+        z-index: 2;
+        width: 75%;
+        margin-top: 8%;
+        text-align: center;
+        color: #fff;
+        font-size: clamp(24px, 7vw, 42px);
+        line-height: 1.08;
+        font-weight: 700;
+        text-shadow: 0 2px 12px rgba(70, 0, 20, .4);
+    }
+
+    @keyframes heartPulse {
+        0%, 100% {
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        50% {
+            transform: translate3d(0, -5px, 0) scale(1.035);
+        }
+    }
+
+    .music-button {
+        position: fixed;
+        z-index: 20;
+        right: max(16px, env(safe-area-inset-right));
+        bottom: max(16px, env(safe-area-inset-bottom));
+        width: 48px;
+        height: 48px;
+        border: 1px solid rgba(255,255,255,.22);
+        border-radius: 50%;
+        background: rgba(65, 7, 22, .58);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: rgba(255,255,255,.92);
+        font-size: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(0,0,0,.25);
+        transition: transform .2s ease, background .2s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .music-button:active {
+        transform: scale(.92);
+    }
+
+    .music-button.playing {
+        background: rgba(135, 18, 48, .7);
+    }
+
+    .error-image {
+        object-fit: contain !important;
+        padding: 25px;
+        opacity: .45;
+    }
+
+    @media (min-width: 700px) {
+        .photo-stage {
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+
+        .photo-space {
+            min-height: 70vh;
+        }
+
+        .photo-card {
+            width: min(38vw, 420px);
+        }
+
+        .final-space {
+            min-height: 100vh;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        .heart {
+            animation: none;
+            opacity: .12;
+        }
+
+        .photo-card,
+        .final-heart {
+            transition: none;
+            transform: none !important;
+            opacity: 1;
+        }
+
+        .final-heart.visible {
+            animation: none;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="hearts" aria-hidden="true"></div>
+
+<main class="page">
+    <section id="photoStage" class="photo-stage"></section>
+
+    <section class="final-space" id="finalSpace">
+        <div class="final-heart" id="finalHeart">
+            <span>Я тебя люблю</span>
+        </div>
+    </section>
+</main>
+
+<button class="music-button" id="musicButton" type="button" aria-label="Включить музыку">▶</button>
+
+<audio id="backgroundMusic" loop preload="auto"></audio>
+
+<script>
+    // ================================
+    // НАСТРОЙКИ САЙТА
+    // ================================
+
+    const musicFile = "music.mp3";
+
+    const photos = [
+        // ДОБАВЛЯЙ СЮДА НОВЫЕ ФОТОГРАФИИ
+        "imagine_1.jpg",
+        "imagine_2.jpg",
+        "imagine_3.jpg",
+        "imagine_4.jpg",
+        "imagine_5.jpg",
+        "imagine_6.jpg",
+        "imagine_7.jpg",
+        "imagine_8.jpg",
+        "imagine_9.jpg",
+        "imagine_10.jpg"
+    ];
+
+    // ================================
+    // НИЖЕ КОД РАБОТАЕТ АВТОМАТИЧЕСКИ
+    // ================================
+
+    const photoStage = document.getElementById("photoStage");
+    const heartsContainer = document.getElementById("hearts");
+    const finalSpace = document.getElementById("finalSpace");
+    const finalHeart = document.getElementById("finalHeart");
+    const music = document.getElementById("backgroundMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    // Музыка берётся из файла, указанного в настройках.
+    music.src = musicFile;
+
+    // Создание фотокарточек автоматически из массива photos.
+    photos.forEach((photo, index) => {
+        const space = document.createElement("div");
+        const side = index % 2 === 0 ? "left" : "right";
+
+        space.className = `photo-space ${side}`;
+
+        const card = document.createElement("div");
+        card.className = `photo-card ${side}`;
+
+        // Небольшой случайный наклон каждой карточки.
+        const rotation = (Math.random() * 20 - 10).toFixed(2);
+        card.style.setProperty("--rotation", `${rotation}deg`);
+
+        const image = document.createElement("img");
+        image.src = photo;
+        image.alt = "";
+        image.loading = index < 2 ? "eager" : "lazy";
+        image.decoding = "async";
+
+        // Если файл не найден, карточка не ломает страницу.
+        image.addEventListener("error", () => {
+            image.classList.add("error-image");
+            image.alt = "";
+            image.src =
+                "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23eeeeee'/%3E%3C/svg%3E";
+        });
+
+        card.appendChild(image);
+        space.appendChild(card);
+        photoStage.appendChild(space);
+    });
+
+    // Появление фотографий только при прокрутке до них.
+    const photoObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.18,
+        rootMargin: "0px 0px -5% 0px"
+    });
+
+    document.querySelectorAll(".photo-card").forEach(card => {
+        photoObserver.observe(card);
+    });
+
+    // Финальное сердце появляется, когда пользователь доходит до конца.
+    const finalObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                finalHeart.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.3
+    });
+
+    finalObserver.observe(finalSpace);
+
+    // Декоративные сердечки.
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const heartCount = prefersReducedMotion ? 10 : (window.innerWidth < 600 ? 24 : 34);
+
+    const random = (min, max) => Math.random() * (max - min) + min;
+
+    for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement("span");
+        heart.className = "heart";
+        heart.textContent = "♥";
+
+        const size = random(9, 27);
+        const duration = random(11, 23);
+        const delay = random(-23, 0);
+        const opacity = random(.10, .34);
+        const x = random(0, window.innerWidth - size);
+        const drift = random(-75, 75);
+        const drift2 = random(-55, 55);
+        const rotation = random(-25, 25);
+        const scale = random(.7, 1.25);
+
+        heart.style.fontSize = `${size}px`;
+        heart.style.setProperty("--duration", `${duration}s`);
+        heart.style.setProperty("--delay", `${delay}s`);
+        heart.style.setProperty("--opacity", opacity.toFixed(2));
+        heart.style.setProperty("--x", `${x}px`);
+        heart.style.setProperty("--drift", `${drift}px`);
+        heart.style.setProperty("--drift2", `${drift2}px`);
+        heart.style.setProperty("--rotation", `${rotation}deg`);
+        heart.style.setProperty("--scale", scale.toFixed(2));
+
+        heartsContainer.appendChild(heart);
+    }
+
+    // Музыка.
+    let musicPlaying = false;
+
+    function updateMusicButton() {
+        musicButton.textContent = musicPlaying ? "❚❚" : "▶";
+        musicButton.classList.toggle("playing", musicPlaying);
+        musicButton.setAttribute(
+            "aria-label",
+            musicPlaying ? "Поставить музыку на паузу" : "Включить музыку"
+        );
+    }
+
+    async function startMusic() {
+        try {
+            await music.play();
+            musicPlaying = true;
+            updateMusicButton();
+        } catch (error) {
+            musicPlaying = false;
+            updateMusicButton();
+        }
+    }
+
+    function pauseMusic() {
+        music.pause();
+        musicPlaying = false;
+        updateMusicButton();
+    }
+
+    musicButton.addEventListener("click", () => {
+        if (music.paused) {
+            startMusic();
+        } else {
+            pauseMusic();
+        }
+    });
+
+    // На мобильных устройствах звук часто разрешается только после
+    // первого действия пользователя. Пробуем запустить музыку после
+    // первого касания/клика/прокрутки.
+    let firstInteractionHandled = false;
+
+    function handleFirstInteraction() {
+        if (firstInteractionHandled) return;
+        firstInteractionHandled = true;
+
+        if (music.paused) {
+            startMusic();
+        }
+
+        window.removeEventListener("touchstart", handleFirstInteraction);
+        window.removeEventListener("pointerdown", handleFirstInteraction);
+        window.removeEventListener("scroll", handleFirstInteraction);
+    }
+
+    window.addEventListener("touchstart", handleFirstInteraction, { passive: true });
+    window.addEventListener("pointerdown", handleFirstInteraction, { passive: true });
+    window.addEventListener("scroll", handleFirstInteraction, { passive: true });
+
+    updateMusicButton();
+</script>
+
+</body>
+</html>
+'''
